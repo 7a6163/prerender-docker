@@ -4,7 +4,7 @@ This repository contains the configuration and setup to containerize the Prerend
 
 ## Features
 
-- 🚀 **High Performance**: Chrome 152 with optimized flags for Docker
+- 🚀 **High Performance**: Chromium from Alpine's repository (current at each image build) with flags tuned for Docker
 - 💾 **Redis Cache**: Persistent caching with Valkey/Redis (cache hits are ~1000x faster than a render)
 - 🔄 **Protocol-Agnostic**: HTTP and HTTPS URLs share the same cache
 - 🛡️ **Certificate Handling**: Configured to handle SSL certificate issues
@@ -303,7 +303,7 @@ The service uses **prerender-redis-cache-ng** for caching:
 
 ### Chrome Flags
 
-Configured with flags optimized for Docker and Chrome 152:
+Configured with flags optimized for Docker. Chromium is not pinned: each image build installs Alpine's current package (158 as of 5.27.0), so a new release picks up browser security fixes:
 - `--no-sandbox`: Required for Docker
 - `--disable-dev-shm-usage`: Avoid Docker's small /dev/shm
 - `--disable-features=AutoupgradeMixedContent,HttpsUpgrades`: Prevent automatic HTTPS upgrade
@@ -356,7 +356,7 @@ The `compose.yml` includes:
 
 1. **prerender**: The main Prerender service
    - Node.js 26-alpine
-   - Chromium 152
+   - Chromium (Alpine package, current at build time)
    - Port: 3000
 
 2. **valkey**: Redis-compatible cache

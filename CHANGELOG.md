@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.27.0] - 2026-12-03
+
+### Changed
+- The image now ships Chromium 158 (the README said 152). Chromium is unpinned and comes from Alpine's repository at build time, so every release picks up the browser's security fixes; the README no longer names a fixed version
+
 ### Security
 - `nginx.conf.example` adds a `default_server` that drops unknown `Host` headers. The render URL is built from `$host`, and the only server block was the default for every Host, so a crawler user agent with `Host: 169.254.169.254` (or any internal name) made this service fetch it from the public internet whenever `ALLOWED_DOMAINS` was unset
 - Caller-supplied render options (`javascript`, `renderType`, `userAgent`, `followRedirects`, `width`, `height`, `fullpage`) are ignored. The cache key is the URL alone, so anything that could reach port 3000 could store an altered page - injected script output, or a PNG - and have it served to every crawler for `PAGE_TTL`
