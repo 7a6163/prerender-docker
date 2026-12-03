@@ -42,7 +42,7 @@ describe('stripQueryParams', () => {
     });
 
     it('ships a default list covering the click ids that actually appear', () => {
-        for (const p of ['utm_source', 'fbclid', 'gclid', 'msclkid', 'ttclid', 'igshid']) {
+        for (const p of ['utm_source', 'fbclid', 'gclid', 'msclkid', 'ttclid', 'igshid', 'srsltid', 'ldtag_cl', 'gad_source', 'gad_campaignid']) {
             assert.ok(DEFAULT_STRIPPED_PARAMS.includes(p), `${p} missing from defaults`);
         }
     });

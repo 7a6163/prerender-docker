@@ -9,9 +9,10 @@ const DEFAULT_STRIPPED_PARAMS = [
     'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
     'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic',
     '_ga', '_gl', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid',
+    'gad_source', 'gad_campaignid', 'srsltid',
     // Meta / LINE / TikTok / X / LinkedIn / Microsoft / Yandex
     'fbclid', 'fb_action_ids', 'fb_action_types', 'fb_source', 'igshid', 'igsh',
-    'ttclid', 'twclid', 'li_fat_id', 'msclkid', 'yclid', 'openExternalBrowser',
+    'ttclid', 'twclid', 'li_fat_id', 'msclkid', 'yclid', 'openExternalBrowser', 'ldtag_cl',
     // Mail / affiliate
     'mc_cid', 'mc_eid', 'mkt_tok', 'vero_id', 'vero_conv', '_hsenc', '_hsmi',
     'hsa_cam', 'hsa_grp', 'hsa_ad', 'ref_src', 'ref_url'
