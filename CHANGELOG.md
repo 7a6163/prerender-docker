@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.27.2] - 2026-12-03
+
+### Fixed
+- Every `http://` URL rendered as a `307` since 5.27.0. Chromium 158 upgrades http navigations to https by itself, and upstream returns that internal redirect as the page's status. The `--disable-features=HttpsUpgrades` flag no longer does anything, so the image now turns the upgrade off with a Chromium policy (`HttpsUpgradesEnabled: false`, `HttpsOnlyMode: disallowed`). In production only already-cached pages were being served
+
 ## [5.27.1] - 2026-12-03
 
 ### Security
