@@ -43,6 +43,11 @@ describe('Request Deduplication', () => {
         assert.doesNotMatch(cached.body, /poisoned/);
     });
 
+    it('should render an http:// URL as itself, not as Chromium\'s internal upgrade to https', { timeout: 30000 }, async () => {
+        const res = await render(`http://example.com/?http=${Date.now()}`);
+        assert.equal(res.status, 200);
+    });
+
     it('should allow concurrent requests for different URLs', { timeout: 30000 }, async () => {
         const [response1, response2] = await Promise.all([
             render('http://example.com/'),

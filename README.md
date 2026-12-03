@@ -306,7 +306,9 @@ The service uses **prerender-redis-cache-ng** for caching:
 Configured with flags optimized for Docker. Chromium is not pinned: each image build installs Alpine's current package (158 as of 5.27.0), so a new release picks up browser security fixes:
 - `--no-sandbox`: Required for Docker
 - `--disable-dev-shm-usage`: Avoid Docker's small /dev/shm
-- `--disable-features=AutoupgradeMixedContent,HttpsUpgrades`: Prevent automatic HTTPS upgrade
+- `--disable-features=AutoupgradeMixedContent`: Prevent upgrading mixed content
+
+The http-to-https navigation upgrade is off through a Chromium policy in the `Dockerfile`, not a flag. Without it every `http://` URL renders as a `307`.
 
 Passing `chromeFlags` replaces upstream's default list entirely, so
 `--remote-debugging-port=9222` has to stay in `server.js`.

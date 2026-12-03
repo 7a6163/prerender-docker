@@ -13,7 +13,7 @@ const chromeFlags = [
     '--remote-debugging-port=9222',
     '--hide-scrollbars',
     '--disable-dev-shm-usage',
-    '--disable-features=AutoupgradeMixedContent,HttpsUpgrades'
+    '--disable-features=AutoupgradeMixedContent'
 ];
 
 // Optionally disable images for faster rendering
