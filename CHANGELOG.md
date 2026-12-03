@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.27.1] - 2026-12-03
+
+### Security
+- Dependency advisories published after 5.26.0 shipped, and the reason the 5.27.0 `Test` run failed `npm audit`: `proxy-addr` 2.0.8 (critical, GHSA-jqcg-44mw-7w3h), `body-parser` 1.20.9, `compression` 1.8.2, `ws` 7.5.14 (high) and `qs` 6.17.1 (moderate). The `ws`, `qs` and `body-parser` override floors are raised so the lockfile cannot fall back below them
+
+### Changed
+- `srsltid`, `ldtag_cl`, `gad_source` and `gad_campaignid` are stripped by default. In a day of production logs they were the four most common query parameters on renders - Google Merchant's `srsltid` alone was 113 of 1,516 - so each one was a separate render and cache entry for a page already cached
+
 ## [5.27.0] - 2026-12-03
 
 ### Changed
