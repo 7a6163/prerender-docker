@@ -116,6 +116,14 @@ server.use({
             req.prerender.url = canonical;
         }
 
+        // Upstream honours javascript/renderType/userAgent/followRedirects/...
+        // from the query or a POST body, but the cache key is the URL alone, so
+        // one caller's variant would be stored and served to every crawler
+        Object.assign(req.prerender, {
+            renderType: 'html', javascript: undefined, userAgent: undefined,
+            followRedirects: undefined, fullpage: false, width: undefined, height: undefined
+        });
+
         next();
     }
 });

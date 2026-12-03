@@ -29,6 +29,20 @@ describe('Request Deduplication', () => {
         assert.equal(second.body, response1.body);
     });
 
+    it('should ignore caller-supplied render options, which are not part of the cache key', { timeout: 30000 }, async () => {
+        const testUrl = encodeURIComponent(`https://example.com/?opts=${Date.now()}`);
+
+        const res = await fetch(`${baseURL}/render?url=${testUrl}&renderType=png&javascript=document.title='poisoned'`);
+        const poisoned = await res.text();
+        assert.equal(res.status, 200);
+        assert.match(res.headers.get('content-type'), /text\/html/);
+        assert.doesNotMatch(poisoned, /poisoned/);
+
+        // The cached entry is what every later crawler gets
+        const cached = await render(testUrl);
+        assert.doesNotMatch(cached.body, /poisoned/);
+    });
+
     it('should allow concurrent requests for different URLs', { timeout: 30000 }, async () => {
         const [response1, response2] = await Promise.all([
             render('http://example.com/'),
@@ -40,7 +54,7 @@ describe('Request Deduplication', () => {
     });
 
     it('should serve from cache after first render', { timeout: 30000 }, async () => {
-        const testUrl = `http://example.com/?cache=${Date.now()}`;
+        const testUrl = `https://example.com/?cache=${Date.now()}`;
 
         const start1 = Date.now();
         const response1 = await render(testUrl);

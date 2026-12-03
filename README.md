@@ -108,6 +108,17 @@ settings keep that closed:
   hostnames; everything else gets a `404` before a lock, a render slot or a
   cache lookup is spent. Startup warns when it is unset.
 
+The front end can reopen what the port binding closes. `nginx.conf.example`
+builds the render URL from `$host`, the client's own `Host` header, so its
+`default_server` catch-all is load-bearing: without it a crawler user agent plus
+`Host: 169.254.169.254` has this service fetch cloud metadata, or any internal
+host, from the public internet. Set `ALLOWED_DOMAINS` even behind nginx.
+
+Render options upstream accepts on `/render` (`javascript`, `renderType`,
+`userAgent`, `followRedirects`, `width`, `height`, `fullpage`) are ignored: the
+cache key is the URL alone, so honouring them would store one caller's variant
+for every crawler.
+
 Note that `prerender.blacklist()` - which this service used on its own before -
 does nothing at all unless `BLACKLISTED_DOMAINS` is set, so it was never a
 restriction.

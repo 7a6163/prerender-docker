@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- `nginx.conf.example` adds a `default_server` that drops unknown `Host` headers. The render URL is built from `$host`, and the only server block was the default for every Host, so a crawler user agent with `Host: 169.254.169.254` (or any internal name) made this service fetch it from the public internet whenever `ALLOWED_DOMAINS` was unset
+- Caller-supplied render options (`javascript`, `renderType`, `userAgent`, `followRedirects`, `width`, `height`, `fullpage`) are ignored. The cache key is the URL alone, so anything that could reach port 3000 could store an altered page - injected script output, or a PNG - and have it served to every crawler for `PAGE_TTL`
+- `nginx.conf.example` rate-limits renders per client address (`limit_req`, 5r/s, burst 20, `429`): anyone can claim a crawler user agent, and each distinct URL costs a render and a cache entry that can evict real pages
+
 ## [5.26.0] - 2026-09-18
 
 ### Changed

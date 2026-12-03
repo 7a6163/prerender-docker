@@ -161,6 +161,22 @@ http {
         "~*\.(js|mjs|css|json|xml|txt|map|ico|rss|atom|webmanifest|png|jpe?g|gif|svg|webp|avif|bmp|tiff?|pdf|zip|rar|7z|gz|mp[34]|m4[av]|wav|mov|avi|wmv|mpe?g|flv|webm|woff2?|ttf|otf|eot)$" 0;
     }
 
+    # Crawler traffic is unauthenticated, so anyone can claim to be Googlebot.
+    # Every distinct URL is a render (~90MB, one of MAX_CONCURRENT_RENDERS) and a
+    # cache entry that can evict real pages, so cap renders per client address.
+    # Generous on purpose: real crawlers spread across many addresses.
+    limit_req_zone $binary_remote_addr zone=prerender:10m rate=5r/s;
+
+    # MUST stay. The render URL below is built from $host, which is whatever
+    # Host header the client sent. Without a catch-all, the server block below
+    # is the default for every Host, and "Host: 169.254.169.254" with a crawler
+    # user agent has this service fetch cloud metadata or any internal host and
+    # hand the page back. This way only names in server_name reach the renderer.
+    server {
+        listen      80 default_server;
+        return      444;
+    }
+
     server {
         listen      80;
         server_name example.com;
@@ -205,6 +221,9 @@ http {
             # them when to come back. Sustained bare 5xx without that header is
             # a de-indexing signal instead.
             proxy_intercept_errors off;
+
+            limit_req        zone=prerender burst=20 nodelay;
+            limit_req_status 429;
 
             proxy_hide_header Cache-Control;
             add_header Cache-Control "private,max-age=600,must-revalidate";
