@@ -1,6 +1,6 @@
 {
   "name": "prerender-docker",
-  "version": "5.27.0",
+  "version": "5.27.1",
   "description": "Containerization of the Prerender service",
   "main": "server.js",
   "scripts": {
@@ -18,10 +18,10 @@
     "prerender-redis-cache-ng": "^2.0.0"
   },
   "overrides": {
-    "ws": "^7.5.13",
+    "ws": "^7.5.14",
     "path-to-regexp": "^0.1.13",
-    "qs": "^6.16.0",
-    "body-parser": "^1.20.8",
+    "qs": "^6.17.1",
+    "body-parser": "^1.20.9",
     "uuid": "^14.0.2"
   }
 }
